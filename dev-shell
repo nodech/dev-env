@@ -356,7 +356,7 @@ class DockerExecCommand:
 
 def collect_theme_env_vars() -> list[str]:
     env_vars: list[str] = []
-    active_theme = capture(["chcolor.sh", "-c"])
+    active_theme = capture(["chcolor", "-c"])
     if active_theme:
         env_vars.append(f"DOCKER_THEME={active_theme}")
 

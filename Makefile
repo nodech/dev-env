@@ -39,8 +39,7 @@ unnodzsh:
 
 clean:
 	docker rmi -f \
-		$$(docker images --filter="label=$(LABEL)" -q) \
-		2> /dev/null
+		$$(docker images --filter="label=$(LABEL)" -q)
 
 list:
 	@docker images --filter="label=$(LABEL)"
