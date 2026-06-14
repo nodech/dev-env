@@ -93,13 +93,17 @@ EOF
 
 ARG CFG_LOCALEGEN="en_US.UTF-8 UTF-8\nka_GE.UTF-8 UTF-8"
 ARG CFG_LOCALE="LANG=en_US.UTF-8"
+ARG CFG_TIMEZONE="Asia/Tbilisi"
 
 RUN echo -e "$CFG_LOCALEGEN" >> /etc/locale.gen \
     && locale-gen \
-    && echo "$CFG_LOCALE" > /etc/locale.conf
+    && echo "$CFG_LOCALE" > /etc/locale.conf \
+    && ln -sf "/usr/share/zoneinfo/$CFG_TIMEZONE" /etc/localtime \
+    && echo "$CFG_TIMEZONE" > /etc/timezone
 
 ENV LANG=en_US.UTF-8
 ENV LC_ALL=en_US.UTF-8
+ENV TZ=Asia/Tbilisi
 
 RUN npm i -g neovim
 
