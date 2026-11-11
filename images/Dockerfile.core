@@ -9,32 +9,66 @@ pacman -Syu --noconfirm
 pacman -S --noconfirm \
   base-devel \
   bat \
+  bind \
   bubblewrap \
   bun \
   ccache \
   curl \
   fd \
+  file \
   fzf \
   git \
   git-delta \
   htop \
+  imagemagick \
+  iproute2 \
+  iputils \
   jq \
+  less \
   lsd \
+  lsof \
   lua \
+  masscan \
   neovim \
+  nmap \
   nodejs \
   npm \
   openssh \
   pandoc \
   pass \
+  poppler \
   prettier \
   python \
+  python-beautifulsoup4 \
+  python-httpx \
+  python-jinja \
+  python-jsonschema \
+  python-lxml \
+  python-matplotlib \
+  python-numpy \
+  python-openpyxl \
+  python-pandas \
+  python-pillow \
+  python-pip \
+  python-pydantic \
+  python-pypdf \
+  python-pytest \
+  python-requests \
+  python-rich \
+  python-virtualenv \
   python-yaml \
   ripgrep \
   rsync \
+  ruff \
   rustup \
   sccache \
+  shellcheck \
+  shfmt \
+  socat \
+  sqlite \
   stow \
+  strace \
+  tcpdump \
   texlive-basic \
   texlive-fontsrecommended \
   texlive-latex \
@@ -44,8 +78,11 @@ pacman -S --noconfirm \
   tree \
   tree-sitter \
   tree-sitter-cli \
+  unzip \
+  uv \
   w3m \
   wl-clipboard \
+  zip \
   zoxide \
   zsh \
   zsh-autosuggestions \
