@@ -43,6 +43,7 @@ _dev_shell_run() {
         '--no-theme[Do not forward theme-related environment variables]' \
         '--no-pass[Do not mount the pass store and GPG socket]' \
         '--no-sessions[Do not mount the sessions/projects for the agents.]' \
+        '--no-skills[Do not mount user skill directories for the agents.]' \
         '(-r --raw)'{-r,--raw}'[Do not nest cmd inside zsh]' \
         '--codex[Mount Codex credentials]' \
         '--claude[Mount Claude credentials]' \

@@ -151,6 +151,7 @@ class AgentOptions:
     opencode: bool = False
     pi: bool = False
     sessions: bool = True
+    skills: bool = True
 
 
 @dataclass
@@ -659,6 +660,24 @@ def cmd_run(opts: RunOptions):
                 )
             )
 
+    if opts.agent_opts.skills:
+        skill_dirs = {
+            ".codex/skills": opts.agent_opts.codex,
+            ".claude/skills": opts.agent_opts.claude or opts.agent_opts.opencode,
+            ".config/opencode/skills": opts.agent_opts.opencode,
+            ".pi/agent/skills": opts.agent_opts.pi,
+            ".agents/skills": (
+                opts.agent_opts.codex or opts.agent_opts.opencode or opts.agent_opts.pi
+            ),
+        }
+
+        for relative_path, enabled in skill_dirs.items():
+            local_path = HOME / relative_path
+            if enabled and local_path.is_dir():
+                docker.mounts.append(
+                    mount_to_mount(HOME, HOME_DEST, local_path, False)
+                )
+
     agents = []
     if opts.agent_opts.claude:
         agents.append("claude")
@@ -857,6 +876,12 @@ def build_parser(project_root: Path, cwd: Path) -> argparse.ArgumentParser:
     )
 
     p_run.add_argument(
+        "--no-skills",
+        action="store_true",
+        help="Do not mount user skill directories for the agents.",
+    )
+
+    p_run.add_argument(
         "exec",
         nargs=argparse.REMAINDER,
         help="Pass the cmd to run after --.",
@@ -1000,6 +1025,7 @@ def main():
                 opencode=args.opencode,
                 pi=args.pi,
                 sessions=not args.no_sessions,
+                skills=not args.no_skills,
             )
 
             # Everything after -- will become a cmd.

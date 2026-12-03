@@ -32,8 +32,30 @@ Without `--`, `run` starts the default shell and `connect` opens `zsh` in the ta
 - Agent credentials are only mounted when you opt into them with `--claude`, `--codex`, `--opencode`, or `--pi`.
 - `--claude` and `--opencode` currently do not support `--pass`; use them with `--no-pass`.
 - `--no-sessions` disables the per-project session mounts normally created for enabled agents.
+- Existing user skill directories are mounted read-only for enabled agents. Use `--no-skills` to disable these mounts independently of sessions.
 - `list` defaults to the current project root when no explicit filters are provided.
 - `connect` auto-selects the only matching running container; if multiple match, pass `--container` or add filters.
+
+## Skills
+
+Skills are shared from your host home directory into `/root` in the container:
+
+| Agent | Host skill directories |
+| --- | --- |
+| Codex | `~/.agents/skills`, `~/.codex/skills` (legacy) |
+| Claude | `~/.claude/skills` |
+| OpenCode | `~/.config/opencode/skills`, `~/.claude/skills`, `~/.agents/skills` |
+| PI | `~/.pi/agent/skills`, `~/.agents/skills` |
+
+These paths follow the agents' discovery conventions ([Codex](https://developers.openai.com/codex/skills/), [Claude](https://code.claude.com/docs/en/skills), [OpenCode](https://opencode.ai/docs/skills/), [PI](https://github.com/badlogic/pi-mono/blob/main/packages/coding-agent/docs/skills.md)). Missing directories are skipped. Shared paths are mounted once when multiple agents are enabled. Host skill mounts use the same paths across projects, while sessions remain stored per project.
+
+```sh
+dev-shell run --no-pass --codex               # Mount user skills and project sessions
+dev-shell run --no-pass --codex --no-skills   # Mount project sessions only
+dev-shell run --no-pass --codex --no-sessions # Mount user skills only
+```
+
+`--no-skills` controls these extra user directory mounts. Skills inside the project remain available through the normal project mount.
 
 ## Help
 
@@ -57,8 +79,8 @@ options:
 ```text
 usage: dev-shell run [-h] [-n NAME] [-p PROJECT] [-i PROJECT_ID] [--no-git]
                      [-g] [--skip-git-check] [-m DIR] [-w DIR] [-d DEST]
-                     [--no-theme] [--no-pass] [--no-sessions] [-r] [--codex]
-                     [--claude] [--opencode] [--pi]
+                     [--no-theme] [--no-pass] [--no-sessions] [--no-skills]
+                     [-r] [--codex] [--claude] [--opencode] [--pi]
                      ...
 
 positional arguments:
@@ -80,6 +102,7 @@ options:
   --no-theme            Do not forward theme-related environment variables
   --no-pass             Do not mount the pass store and GPG socket
   --no-sessions         Do not mount the sessions/projects for the agents.
+  --no-skills           Do not mount user skill directories for the agents.
   -r, --raw             Do not nest cmd inside zsh
   --codex               Mount Codex credentials
   --claude              Mount Claude credentials
